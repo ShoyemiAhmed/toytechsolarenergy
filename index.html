@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toytech</title>
+  <meta name="application-name" content="Toytech">
+  <meta property="og:site_name" content="Toytech">
+  <meta property="og:title" content="Toytech">
+  <meta name="description"
+    content="Toytech supplies and installs solar panels, hybrid inverters and lithium batteries with nationwide delivery in Nigeria.">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <style>
+    /* Layout: dark forest hero with a tall install photo running off its bottom edge, light bands for services and work, forest band again for contact. One animated moment: the battery gauge on the hero photo. */
+    :root {
+      --forest: #0b3a1e;
+      --forest-deep: #072913;
+      --leaf: #2bb24a;
+      --leaf-dk: #1c8638;
+      --mint: #e2f1e5;
+      --ink: #0c1d13;
+      --muted: #4f6357;
+      --bg: #f6f9f5;
+      --paper: #ffffff;
+      --line: #d8e4da;
+      --wa: #25d366;
+      --wa-ink: #06210f;
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --text: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 16px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--text);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      line-height: 1.08;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    ul,
+    ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    .sec {
+      padding-block: clamp(56px, 8vw, 104px);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--leaf);
+      outline-offset: 3px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      font: 700 1rem/1.2 var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: filter .15s ease, background-color .15s ease;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: var(--wa-ink);
+    }
+
+    .btn-wa:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-ghost {
+      border-color: rgba(255, 255, 255, .4);
+      color: #fff;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, .1);
+    }
+
+    .btn-dark {
+      background: var(--forest);
+      color: #fff;
+      padding: 10px 18px;
+    }
+
+    .btn-dark:hover {
+      background: var(--forest-deep);
+    }
+
+    /* Header */
+    .top {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .top .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 12px;
+    }
+
+    .brand img {
+      height: 34px;
+      width: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .nav {
+      display: none;
+      gap: 28px;
+      font-weight: 600;
+      font-size: .96rem;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    @media (min-width: 760px) {
+      .nav {
+        display: flex;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .hero .wrap {
+      padding-top: clamp(40px, 6vw, 80px);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 40px;
+      align-items: end;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-copy {
+      padding-bottom: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .hero .lead {
+      margin-top: 22px;
+      font-size: 1.12rem;
+      color: rgba(255, 255, 255, .86);
+      max-width: 50ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .facts {
+      margin-top: 34px;
+      display: grid;
+      gap: 10px;
+      color: rgba(255, 255, 255, .9);
+      font-weight: 500;
+    }
+
+    .facts li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .facts li::before {
+      content: "";
+      flex: none;
+      width: 18px;
+      height: 10px;
+      border-left: 3px solid var(--leaf);
+      border-bottom: 3px solid var(--leaf);
+      transform: rotate(-45deg) translateY(-3px);
+    }
+
+    .hero-photo {
+      position: relative;
+      border-radius: 8px 8px 0 0;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: var(--forest-deep);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 40% 60%;
+    }
+
+    .gauge {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(7, 41, 19, .88);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: .9rem;
+      line-height: 1.35;
+      backdrop-filter: blur(4px);
+    }
+
+    .gauge-bars {
+      display: flex;
+      gap: 4px;
+      flex: none;
+    }
+
+    .gauge-bars i {
+      display: block;
+      width: 9px;
+      height: 26px;
+      border-radius: 2px;
+      background: var(--leaf);
+      animation: charge .5s ease-out both;
+      animation-delay: calc(var(--n) * .16s + .35s);
+    }
+
+    @keyframes charge {
+      from {
+        opacity: .15;
+        transform: scaleY(.45);
+      }
+
+      to {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+        gap: 56px;
+      }
+
+      .hero-copy {
+        padding-bottom: clamp(48px, 6vw, 88px);
+      }
+    }
+
+    /* Section heads */
+    .head {
+      max-width: 62ch;
+      margin-bottom: clamp(32px, 5vw, 56px);
+    }
+
+    .head h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .head p {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    /* Services */
+    .svc-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .svc-photo {
+      overflow: hidden;
+      border-radius: 6px;
+      background: var(--mint);
+    }
+
+    .svc-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .svc h3 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .svc p {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+
+    .svc-feature .svc-photo {
+      aspect-ratio: 4 / 3.4;
+      margin-bottom: 18px;
+    }
+
+    .svc-row {
+      display: grid;
+      grid-template-columns: minmax(0, 120px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .svc-row .svc-photo {
+      aspect-ratio: 3 / 4;
+    }
+
+    .svc-stack {
+      display: grid;
+      gap: 20px;
+      align-content: start;
+    }
+
+    .svc-minor {
+      display: grid;
+      gap: 4px 40px;
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 12px;
+    }
+
+    .svc-minor .svc {
+      border-top: 2px solid var(--forest);
+      padding: 18px 0 14px;
+    }
+
+    @media (min-width: 900px) {
+      .svc-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px;
+      }
+
+      .svc-row {
+        grid-template-columns: minmax(0, 170px) minmax(0, 1fr);
+      }
+
+      .svc-minor {
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Kits */
+    .kits {
+      background: var(--mint);
+    }
+
+    .kits-grid {
+      display: grid;
+      gap: 40px;
+      align-items: center;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kits h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .kits .copy p {
+      margin-top: 18px;
+      max-width: 52ch;
+      color: #25392d;
+      font-size: 1.08rem;
+    }
+
+    .collage {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .collage .sq {
+      aspect-ratio: 1 / 1;
+    }
+
+    @media (min-width: 900px) {
+      .kits-grid {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        gap: 64px;
+      }
+    }
+
+    /* Lithium batteries */
+    .batt {
+      background: #fff;
+      border-top: 1px solid var(--line);
+    }
+
+    .batt .head {
+      max-width: 66ch;
+    }
+
+    .batt .cta-row {
+      margin-top: 24px;
+    }
+
+    .batt-grid {
+      display: grid;
+      gap: 20px 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .batt-grid figure {
+      margin: 0;
+    }
+
+    .batt-grid button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: zoom-in;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .batt-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+
+    .batt-grid button:hover img {
+      transform: scale(1.03);
+    }
+
+    .batt-grid figcaption {
+      margin-top: 8px;
+      font-size: .92rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    @media (min-width: 900px) {
+      .batt-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px 20px;
+      }
+    }
+
+    /* Order steps */
+    .steps {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: minmax(0, 1fr);
+      counter-reset: step;
+    }
+
+    .steps li {
+      border-top: 2px solid var(--forest);
+      padding-top: 16px;
+    }
+
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      display: block;
+      font: 800 2.6rem/1 var(--display);
+      color: var(--leaf-dk);
+      margin-bottom: 12px;
+    }
+
+    .steps h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .steps p {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 700px) {
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .steps {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px;
+      }
+    }
+
+    /* Work gallery */
+    .work {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery {
+      columns: 2;
+      column-gap: 12px;
+    }
+
+    .gallery figure {
+      break-inside: avoid;
+      margin: 0 0 18px;
+    }
+
+    .gallery button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: zoom-in;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: auto;
+      transition: transform .35s ease;
+    }
+
+    .gallery button:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery figcaption {
+      margin-top: 8px;
+      font-size: .9rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    @media (min-width: 900px) {
+      .gallery {
+        columns: 3;
+        column-gap: 20px;
+      }
+    }
+
+    dialog.lb {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      max-width: 94vw;
+      max-height: 94vh;
+      overflow: visible;
+    }
+
+    dialog.lb::backdrop {
+      background: rgba(4, 20, 10, .86);
+    }
+
+    .lb-inner {
+      position: relative;
+    }
+
+    .lb img {
+      max-width: 94vw;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      margin: 0 auto;
+    }
+
+    .lb p {
+      color: #fff;
+      text-align: center;
+      margin-top: 12px;
+      font-size: .95rem;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: -14px;
+      right: -6px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 700 1.3rem/1 var(--text);
+      cursor: pointer;
+    }
+
+    /* Contact */
+    .contact {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 40px;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .contact h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .contact .copy p {
+      margin-top: 18px;
+      max-width: 46ch;
+      color: rgba(255, 255, 255, .86);
+      font-size: 1.08rem;
+    }
+
+    .num {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .num-text {
+      font: 800 clamp(1.9rem, 4vw, 2.6rem)/1 var(--display);
+      letter-spacing: .01em;
+      user-select: all;
+    }
+
+    .copy-btn {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, .4);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font: 600 .92rem var(--text);
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, .1);
+    }
+
+    .num-note {
+      margin-top: 10px;
+      font-size: .92rem;
+      color: rgba(255, 255, 255, .7);
+    }
+
+    .mail {
+      margin-top: 20px;
+      font-size: 1.05rem;
+      overflow-wrap: anywhere;
+    }
+
+    .mail a {
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .form {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: clamp(20px, 3vw, 32px);
+      display: grid;
+      gap: 18px;
+    }
+
+    .form h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-weight: 600;
+      font-size: .95rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font: 400 1rem var(--text);
+      color: var(--ink);
+      background: #fff;
+      border: 1.5px solid #b9c9bd;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .field textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .field input:focus-visible,
+    .field select:focus-visible,
+    .field textarea:focus-visible {
+      outline: 3px solid var(--leaf);
+      outline-offset: 1px;
+      border-color: var(--leaf-dk);
+    }
+
+    .form .hint {
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    .two {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (min-width: 560px) {
+      .two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 900px) {
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 64px;
+      }
+    }
+
+    /* Footer */
+    .foot {
+      background: var(--forest-deep);
+      color: rgba(255, 255, 255, .78);
+      font-size: .95rem;
+    }
+
+    .foot .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 32px;
+      padding-block: 28px;
+    }
+
+    .foot strong {
+      color: #fff;
+      font-family: var(--display);
+      font-size: 1.05rem;
+    }
+
+    .foot a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .gauge-bars i {
+        animation: none;
+      }
+
+      .gallery img {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Toytech home"><img src="img/logo.jpg" alt="Toytech" width="111"
+          height="34"></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#services">What we do</a>
+        <a href="#kits">Compact kits</a>
+        <a href="#batteries">Batteries</a>
+        <a href="#order">How to order</a>
+        <a href="#work">Our work</a>
+      </nav>
+      <a class="btn btn-dark" href="https://wa.me/2348086546243" target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>Solar power that keeps the lights on, delivered across Nigeria.</h1>
+            <p class="lead">Toytech supplies and installs solar panels, hybrid inverters and lithium batteries for
+              homes, shops and offices. Tell us what you need to run and we will size the system for you.</p>
+            <div class="cta-row">
+              <a class="btn btn-wa"
+                href="https://wa.me/2348086546243?text=Hello%20Toytech%2C%20I%20would%20like%20to%20ask%20about%20a%20solar%20system."
+                target="_blank" rel="noopener">Chat on WhatsApp</a>
+              <a class="btn btn-ghost" href="#work">See our installations</a>
+            </div>
+            <ul class="facts">
+              <li>Nationwide delivery</li>
+              <li>LiFePO4 lithium batteries</li>
+              <li>Electrical, CCTV and electronics work too</li>
+            </ul>
+          </div>
+          <div class="hero-photo">
+            <img src="img/hero.jpg"
+              alt="Hybrid solar inverter mounted on a white wall above three floor-standing lithium batteries"
+              width="960" height="1280">
+            <div class="gauge">
+              <div class="gauge-bars" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i
+                  style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i></div>
+              <span>Hybrid inverter with three lithium batteries, 10.24kWh each</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="services">
+      <div class="wrap">
+        <div class="head">
+          <h2>Solar, inverters, batteries and the wiring around them</h2>
+          <p>Toytech handles the whole job, from the panels outside to the breaker box inside.</p>
+        </div>
+        <div class="svc-grid">
+          <article class="svc svc-feature">
+            <div class="svc-photo"><img src="img/panels.jpg"
+                alt="A technician standing beside mono solar panels on a compound" width="720" height="872"
+                loading="lazy"></div>
+            <h3>Solar energy systems</h3>
+            <p>Panels, mounting and cabling sized to your daily load, whether that is one room or a whole building.</p>
+          </article>
+          <div class="svc-stack">
+            <article class="svc svc-row">
+              <div class="svc-photo"><img src="img/install-sunmagic.jpg"
+                  alt="Technician in a hard hat checking a wall-mounted inverter and lithium battery" width="750"
+                  height="1000" loading="lazy"></div>
+              <div>
+                <h3>Inverter and battery systems</h3>
+                <p>Hybrid inverters paired with lithium batteries, so you have power through outages and after dark.</p>
+              </div>
+            </article>
+            <article class="svc svc-row">
+              <div class="svc-photo"><img src="img/board.jpg"
+                  alt="Electrician testing a distribution board full of breakers" width="750" height="1000"
+                  loading="lazy"></div>
+              <div>
+                <h3>Electrical installation</h3>
+                <p>Distribution boards, breakers and wiring, set up so mains and solar switch over safely.</p>
+              </div>
+            </article>
+          </div>
+          <div class="svc-minor">
+            <article class="svc">
+              <h3>CCTV and security solutions</h3>
+              <p>Camera installation for homes and businesses.</p>
+            </article>
+            <article class="svc">
+              <h3>Electronics and robotics</h3>
+              <p>Embedded systems and robotics, plus electronic components and appliances for sale.</p>
+            </article>
+            <article class="svc">
+              <h3>Solar design and sizing</h3>
+              <p>We work out how many panels, how big an inverter and how much battery you need before you buy.</p>
+            </article>
+            <article class="svc">
+              <h3>Lithium battery design</h3>
+              <p>Custom lithium battery packs built to your voltage and capacity.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec kits" id="kits">
+      <div class="wrap">
+        <div class="kits-grid">
+          <div class="copy">
+            <h2>Compact kits and custom battery packs</h2>
+            <p>A shop counter, a few lights or a phone charging point does not need a rooftop array. Toytech builds
+              compact solar kits with a charge controller, a battery gauge and ready wiring, and assembles lithium
+              battery packs from individual cells.</p>
+          </div>
+          <div class="collage">
+            <img class="sq" src="img/kit-bulbs.jpg"
+              alt="Small solar panel powering three bright bulbs from a compact controller box with a battery gauge"
+              width="750" height="1000" loading="lazy">
+            <img class="sq" src="img/cells.jpg"
+              alt="Lithium cell packs welded together with nickel strips on a workbench" width="755" height="1000"
+              loading="lazy">
+            <img class="sq" src="img/kit-card.jpg"
+              alt="Compact solar kit with a charge controller, battery gauge and Toytech card" width="675" height="900"
+              loading="lazy">
+            <img class="sq" src="img/kit-3000va.jpg"
+              alt="Solar kit with a charge controller and 3000VA inverter in front of a panel carton" width="675"
+              height="900" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec batt" id="batteries">
+      <div class="wrap">
+        <div class="head">
+          <h2>Lithium batteries built in Nigeria</h2>
+          <p>Toytech designs and assembles lithium battery packs in its own workshop, from individual cells to a
+            finished case with a battery management board. Tell us the voltage and capacity you need and we will quote
+            you.</p>
+          <div class="cta-row">
+            <a class="btn btn-wa"
+              href="https://wa.me/2348086546243?text=Hello%20Toytech%2C%20I%20would%20like%20to%20ask%20about%20a%20lithium%20battery."
+              target="_blank" rel="noopener">Ask about a battery</a>
+          </div>
+        </div>
+        <div class="batt-grid">
+          <figure>
+            <button type="button" data-cap="Lithium cells stacked and ready for assembly"><img src="img/batt-cells.jpg"
+                alt="Grey cylindrical lithium cells stacked on a workbench next to a Toytech card" width="200"
+                height="400" loading="lazy"></button>
+            <figcaption>Lithium cells ready for assembly</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="Cells welded into a pack with nickel strip"><img src="img/batt-pack.jpg"
+                alt="Teal lithium cells joined with nickel strip and wrapped in plastic film" width="200" height="400"
+                loading="lazy"></button>
+            <figcaption>Cells welded into a pack with nickel strip</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="Battery pack with a battery management board fitted"><img
+                src="img/batt-bms.jpg"
+                alt="Green lithium cell pack with a battery management board and sense wires on top" width="200"
+                height="400" loading="lazy"></button>
+            <figcaption>Pack with a battery management board fitted</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="Four cells linked with busbars and a management board inside the case"><img
+                src="img/batt-inside.jpg"
+                alt="Open white case showing four large cells linked with busbars, a blue board and a management board with wiring"
+                width="200" height="400" loading="lazy"></button>
+            <figcaption>Cells, busbars and management board inside the case</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="Finished battery case with a voltage display"><img src="img/batt-box.jpg"
+                alt="White battery case with red and black terminals and a red voltage display on the front" width="200"
+                height="400" loading="lazy"></button>
+            <figcaption>Finished battery with a voltage display</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="Two finished battery boxes with charge controllers and gauges"><img
+                src="img/batt-pair.jpg"
+                alt="Two white battery boxes with solar charge controllers, Toytech labels and green charge gauges"
+                width="200" height="400" loading="lazy"></button>
+            <figcaption>Finished batteries with charge controller and gauge</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="order">
+      <div class="wrap">
+        <div class="head">
+          <h2>Order from anywhere in Nigeria</h2>
+          <p>Most orders start with a single WhatsApp message.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Message us</h3>
+            <p>Send what you want to power, how long you need it to run, and where you are.</p>
+          </li>
+          <li>
+            <h3>Get a recommendation</h3>
+            <p>We size the panels, inverter and batteries to your load and send you a quote.</p>
+          </li>
+          <li>
+            <h3>We deliver</h3>
+            <p>Your equipment is delivered nationwide.</p>
+          </li>
+          <li>
+            <h3>Installation</h3>
+            <p>Ask us about installation near you when you message.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec work" id="work">
+      <div class="wrap">
+        <div class="head">
+          <h2>Recent installations</h2>
+          <p>Photos from Toytech jobs. Tap a photo to enlarge it.</p>
+        </div>
+        <div class="gallery">
+          <figure>
+            <button type="button" data-cap="Wall-mounted inverter with a floor-standing lithium battery"><img
+                src="img/install-wall.jpg"
+                alt="Wall-mounted inverter and breaker boxes above a white lithium battery on wheels" width="750"
+                height="1000" loading="lazy"></button>
+            <figcaption>Wall-mounted inverter with a floor-standing lithium battery</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="Inverter, breaker box and wall-mounted LiFePO4 battery"><img
+                src="img/install-kartel.jpg"
+                alt="White inverter above a distribution board and a wall-mounted lithium battery" width="749"
+                height="1000" loading="lazy"></button>
+            <figcaption>Inverter, breaker box and wall-mounted LiFePO4 battery</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="Solar panels staged on site before installation"><img src="img/panels.jpg"
+                alt="Technician in a safety vest with rows of solar panels leaning against a wall" width="720"
+                height="872" loading="lazy"></button>
+            <figcaption>Solar panels staged on site before installation</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="Finished inverter and battery installation with protection panel"><img
+                src="img/install-haisic.jpg"
+                alt="Technician in coveralls and hard hat beside a finished inverter and battery installation"
+                width="750" height="1000" loading="lazy"></button>
+            <figcaption>Finished inverter and battery installation with protection panel</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="Inverter, protection box and LiFePO4 battery"><img
+                src="img/install-lifepo4.jpg"
+                alt="Inverter mounted on a yellow wall above a protection box and an orange and black lithium battery"
+                width="750" height="1000" loading="lazy"></button>
+            <figcaption>Inverter, protection box and LiFePO4 battery</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="Solar inverter, breaker box and a 5.12kWh wall-mounted battery"><img
+                src="img/install-bread.jpg"
+                alt="Solar inverter and breaker box mounted on a white wall above a 5.12kWh lithium battery" width="750"
+                height="1000" loading="lazy"></button>
+            <figcaption>Solar inverter, breaker box and a 5.12kWh wall-mounted battery</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="2000VA hybrid inverter with a protection box and battery box"><img
+                src="img/install-sako.jpg"
+                alt="White 2000VA hybrid inverter on a wall beside a protection box and a white battery box" width="750"
+                height="1000" loading="lazy"></button>
+            <figcaption>2000VA hybrid inverter with a protection box and battery box</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="Charge controller and 3000VA inverter mounted on a wall"><img
+                src="img/install-wall2.jpg"
+                alt="Solar charge controller and a 3000VA inverter mounted on a wall panel beside a changeover switch"
+                width="756" height="892" loading="lazy"></button>
+            <figcaption>Charge controller and 3000VA inverter mounted on a wall</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="Hybrid inverter with a wall-mounted lithium battery"><img
+                src="img/install-sunmagic.jpg"
+                alt="Gold hybrid inverter above a wall-mounted lithium battery with a technician beside it" width="750"
+                height="1000" loading="lazy"></button>
+            <figcaption>Hybrid inverter with a wall-mounted lithium battery</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-cap="6.2kW inverter with a 5.12kWh wall-mounted battery"><img
+                src="img/install-bread-5kwh.jpg"
+                alt="Solar inverter above a protection box and a 5.12kWh lithium battery on a white wall" width="767"
+                height="1000" loading="lazy"></button>
+            <figcaption>6.2kW inverter with a 5.12kWh wall-mounted battery</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec contact" id="contact">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="copy">
+            <h2>Tell us what you want to power</h2>
+            <p>Fill in the form and it opens a ready-written WhatsApp message to Toytech. You can also message us
+              directly.</p>
+            <div class="num">
+              <span class="num-text" id="num">0808 654 6243</span>
+              <button type="button" class="copy-btn" id="copy">Copy number</button>
+            </div>
+            <p class="num-note" id="copy-note" aria-live="polite">WhatsApp and calls</p>
+            <p class="mail">Email: <a
+                href="https://mail.google.com/mail/?view=cm&amp;to=busaritoheeb56@gmail.com&amp;su=Solar%20enquiry"
+                target="_blank" rel="noopener">busaritoheeb56@gmail.com</a></p>
+          </div>
+
+          <form class="form" id="quote" autocomplete="off">
+            <h3>Request a quote</h3>
+            <div class="two">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" type="text" placeholder="e.g. Ade">
+              </div>
+              <div class="field">
+                <label for="f-place">City or state</label>
+                <input id="f-place" type="text" placeholder="e.g. Ibadan, Oyo">
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-type">What is it for?</label>
+              <select id="f-type">
+                <option value="">Choose one</option>
+                <option>A home</option>
+                <option>A shop or office</option>
+                <option>A church, school or clinic</option>
+                <option>A small kit or battery pack</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-load">What do you need to run?</label>
+              <textarea id="f-load" placeholder="e.g. 2 fridges, TV, fans, lights, a pumping machine"></textarea>
+            </div>
+            <a class="btn btn-wa" id="send" href="https://wa.me/2348086546243" target="_blank" rel="noopener">Send on
+              WhatsApp</a>
+            <p class="hint">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <strong>Toytech</strong><br>
+        Electrical and electronic technologies. Powering tomorrow, today.
+      </div>
+      <div>
+        WhatsApp and calls: 0808 654 6243<br>
+        Email: <a href="https://mail.google.com/mail/?view=cm&amp;to=busaritoheeb56@gmail.com&amp;su=Solar%20enquiry"
+          target="_blank" rel="noopener">busaritoheeb56@gmail.com</a><br>
+        <a href="https://www.tiktok.com/@toytech001" target="_blank" rel="noopener">TikTok @toytech001</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lb" id="lb" aria-label="Enlarged photo">
+    <div class="lb-inner">
+      <button type="button" class="lb-close" id="lb-close" aria-label="Close photo">&times;</button>
+      <img id="lb-img" alt="">
+      <p id="lb-cap"></p>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var WA = "https://wa.me/2348086546243";
+
+      // Build the WhatsApp message from the form
+      var ids = ["f-name", "f-place", "f-type", "f-load"];
+      var send = document.getElementById("send");
+      function el(id) {return document.getElementById(id);}
+      function buildLink() {
+        var name = el("f-name").value.trim();
+        var place = el("f-place").value.trim();
+        var type = el("f-type").value;
+        var load = el("f-load").value.trim();
+        var msg = "Hello Toytech" + (name ? ", my name is " + name : "") + ".";
+        if (place) msg += " I am in " + place + ".";
+        if (type) msg += " I need a solar system for: " + type.toLowerCase() + ".";
+        if (load) msg += " I want to run: " + load + ".";
+        if (!name && !place && !type && !load) msg = "Hello Toytech, I would like to ask about a solar system.";
+        send.setAttribute("href", WA + "?text=" + encodeURIComponent(msg));
+      }
+      ids.forEach(function (id) {
+        el(id).addEventListener("input", buildLink);
+        el(id).addEventListener("change", buildLink);
+      });
+      el("quote").addEventListener("submit", function (e) {e.preventDefault();});
+      buildLink();
+
+      // Copy number
+      var note = el("copy-note");
+      el("copy").addEventListener("click", function () {
+        var raw = "08086546243";
+        function selectFallback() {
+          var r = document.createRange();
+          r.selectNodeContents(el("num"));
+          var s = window.getSelection();
+          s.removeAllRanges(); s.addRange(r);
+          note.textContent = "Number selected. Press and hold to copy.";
+        }
+        try {
+          navigator.clipboard.writeText(raw).then(function () {
+            note.textContent = "Number copied";
+          }, selectFallback);
+        } catch (err) {selectFallback();}
+      });
+
+      // Gallery lightbox
+      var lb = el("lb");
+      document.querySelectorAll(".gallery button, .batt-grid button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var img = b.querySelector("img");
+          el("lb-img").src = img.src;
+          el("lb-img").alt = img.alt;
+          el("lb-cap").textContent = b.getAttribute("data-cap") || "";
+          if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+        });
+      });
+      function closeLb() {if (lb.close) lb.close(); else lb.removeAttribute("open");}
+      el("lb-close").addEventListener("click", closeLb);
+      lb.addEventListener("click", function (e) {if (e.target === lb) closeLb();});
+    })();
+  </script>
+</body>
+
+</html>
